@@ -1,0 +1,76 @@
+<Window x:Class="MouselessControl.Palette.PaletteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MouselessControl"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        SizeToContent="Height"
+        Width="640"
+        WindowStartupLocation="Manual"
+        Deactivated="OnDeactivated"
+        PreviewKeyDown="OnPreviewKeyDown">
+    <Window.Resources>
+        <Style x:Key="ResultItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="ItemBorder" CornerRadius="8" Margin="8,2" Background="Transparent">
+                            <ContentPresenter Margin="8,6"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="RootBorder" CornerRadius="12"
+            Background="{DynamicResource PaletteBackgroundBrush}"
+            BorderBrush="{DynamicResource PaletteBorderBrush}"
+            BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" Opacity="0.35" BlurRadius="28" ShadowDepth="6" Direction="270"/>
+        </Border.Effect>
+        <StackPanel Margin="4">
+            <TextBox x:Name="QueryBox"
+                     Margin="18,16,18,10"
+                     FontSize="20"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     Foreground="{DynamicResource PaletteForegroundBrush}"
+                     CaretBrush="{DynamicResource AccentBrush}"
+                     Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}"/>
+            <Border Height="1" Background="{DynamicResource PaletteBorderBrush}" Margin="0,0,0,4"/>
+            <ListBox x:Name="ResultsList"
+                     MaxHeight="380"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     ItemContainerStyle="{StaticResource ResultItemStyle}"
+                     ItemsSource="{Binding Results}"
+                     SelectedIndex="{Binding SelectedIndex}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     Focusable="False">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Title}" FontSize="14"
+                                       Foreground="{DynamicResource PaletteForegroundBrush}"/>
+                            <TextBlock Text="{Binding Subtitle}" FontSize="12" Margin="10,0,0,0" Opacity="0.55"
+                                       Foreground="{DynamicResource PaletteForegroundBrush}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+    </Border>
+</Window>
